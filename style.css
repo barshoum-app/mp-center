@@ -21,3 +21,7 @@ footer{margin:20px 14px;background:#0b3d91;color:#fff;border-radius:16px;padding
 .top{display:flex;align-items:center;gap:10px;background:#0b3d91;color:#fff;padding:14px}.top a{color:#fff;text-decoration:none;font-size:22px}.top b{font-size:17px}
 .fm{padding:14px}.fm label{display:block;font-size:13px;margin:10px 0 4px;color:#5b6b80}.fm input,.fm textarea,.fm select{width:100%;padding:12px;border:1px solid #cdd8ea;border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
 .row{display:flex;gap:8px;align-items:center;background:#fff;margin:0 14px 8px;padding:10px 12px;border-radius:12px;box-shadow:0 2px 8px #0001}.row span{flex:1;font-size:14px}.row .btn{width:auto;padding:7px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 14px}
+.sv{background:#fff;border-radius:18px;padding:14px 10px;text-align:center;box-shadow:0 3px 10px #0b3d9122;border-top:4px solid #ffc83d;display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.sv a.t{color:inherit;text-decoration:none}.sv h3{margin:8px 0 0;font-size:14px;line-height:1.5}
+.ic2{width:64px;height:64px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#0b3d91,#1a73e8);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 4px 10px #0b3d9144}

@@ -1,11 +1,11 @@
 // MP Center - public app, data, backend (Supabase free tier, shared project, own keys mp_main / mp_release)
 const SB='https://sqxhttkblxkwvxckniev.supabase.co';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNxeGh0dGtibHhrd3Z4Y2tuaWV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MzQ3MDcsImV4cCI6MjExMTMxMDcwN30.mdCY56cK6M_eD9OGzvT7lCJOQj5jFrTyVR5M92DnBUw';
-const APP_VC=1;
+const APP_VC=2;
 const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEF={name:'مركز إم بي للخدمات الإلكترونية',owner:'أ/ باسم وجيه',tag:'كل خدماتك الحكومية والرقمية في مكان واحد',
- phones:['01286500130','01063802209'],wa:'01063802209',banner:'',ticker:[],
+ phones:['01286500130','01063802209'],wa:'01286500130',banner:'',ticker:[],
  cats:[{id:1,name:'مصر الرقمية',i:'🏛️'},{id:2,name:'التجنيد',i:'🎖️'},{id:3,name:'خدمات الطلاب',i:'🎓'},{id:4,name:'تقديمات الوظائف',i:'💼'}],
  svcs:[{id:1,cat:1,i:'🛒',name:'خدمات التموين',docs:[]},{id:2,cat:1,i:'📄',name:'كعب العمل',docs:[]},{id:3,cat:1,i:'🚦',name:'المخالفات',docs:[]},{id:4,cat:1,i:'💡',name:'خدمات منصة الكهرباء',docs:[]},{id:5,cat:1,i:'✈️',name:'تصريح السفر (داخلية)',docs:[]},{id:6,cat:1,i:'🛂',name:'تصريح السفر (خارجية)',docs:[]},{id:7,cat:4,i:'🏢',name:'الوظائف الحكومية',docs:[]}]};
 let D=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem('mp1')||'{}'));
@@ -26,10 +26,10 @@ async function pull(){try{const r=await api('/rest/v1/app_data?key=eq.mp_main&se
 async function push(){if(!S||!S.admin)return;try{await refreshS();await api('/rest/v1/app_data',{m:'POST',h:{Prefer:'resolution=merge-duplicates'},b:{key:'mp_main',value:D,updated_at:new Date().toISOString()}})}catch(e){alert('تعذر رفع التعديل للسيرفر: '+e.message)}}
 function save(){localStorage.setItem('mp1',JSON.stringify(D));push()}
 const phoneLinks=()=>D.phones.filter(Boolean).map(p=>`<a href="tel:${esc(p)}">${esc(p)}</a>`).join(' / ');
-const footer=()=>`<footer><b>${esc(D.name)}</b><br>${esc(D.owner)}<br>📞 ${phoneLinks()}<br><a href="#adminlogin" style="opacity:.6;font-size:12px">${admin?'لوحة التحكم':'دخول المدير'}</a></footer><a class="fab" href="${wa('مرحباً، أريد الاستفسار عن خدمة')}">💬 واتساب</a>`;
-const svcCard=s=>`<div class="svc"><div class="ic">${esc(s.i||cat(s.cat).i)}</div><div class="bd"><small>${esc(cat(s.cat).name)}</small><h3><a class="t" href="#svc/${s.id}">${esc(s.name)}</a></h3>${docsBox(s)}<a class="btn" href="${wa('أريد طلب خدمة: '+s.name)}">طلب الخدمة عبر واتساب</a></div></div>`;
+const footer=()=>`<footer><b>${esc(D.name)}</b><br>${esc(D.owner)}<br>📞 ${phoneLinks()}<br><small style="opacity:.8">إدارة: MR Basem Wageih</small><br><a href="#adminlogin" style="opacity:.6;font-size:12px">${admin?'لوحة التحكم':'دخول المدير'}</a></footer><a class="fab" href="${wa('مرحباً، أريد الاستفسار عن خدمة')}">💬 واتساب</a>`;
+const svcCard=s=>`<div class="sv"><a class="t" href="#svc/${s.id}"><div class="ic2">${esc(s.i||cat(s.cat).i)}</div><h3>${esc(s.name)}</h3></a><a class="btn" href="${wa('أريد طلب خدمة: '+s.name)}">طلب الخدمة</a></div>`;
 const docsBox=s=>!(s.docs&&s.docs.length)?`<div class="docs" style="color:#5b6b80">الأوراق المطلوبة هتتحدد قريباً، اسأل علينا على واتساب.</div>`:`<div class="docs"><b>الأوراق المطلوبة:</b><ul>${s.docs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
-const list=(l,msg)=>l.length?l.map(svcCard).join(''):`<div class="empty">${msg||'الخدمات هتتضاف قريباً. تقدر تتواصل معانا على واتساب.'}</div>`;
+const list=(l,msg)=>l.length?`<div class="grid">${l.map(svcCard).join('')}</div>`:`<div class="empty">${msg||'الخدمات هتتضاف قريباً. تقدر تتواصل معانا على واتساب.'}</div>`;
 const topbar=t=>`<div class="top"><a href="javascript:history.back()">→</a><b>${esc(t)}</b></div>`;
 const R={};
 R.home=()=>`<div class="w"><header><img class="logo" src="logo.svg" alt=""><h1>${esc(D.name)}</h1><p>${esc(D.owner)} · ${esc(D.tag)}</p></header><div class="search"><input placeholder="ابحث عن خدمة..." oninput="fl(this.value)"></div>${D.banner?`<div class="bar">${esc(D.banner)}</div>`:''}${D.ticker.length?D.ticker.map(t=>`<div class="tick">${esc(t)}</div>`).join(''):''}<div class="cats">${D.cats.map(c=>`<a class="cat" href="#cat/${c.id}"><i>${esc(c.i)}</i><b>${esc(c.name)}</b></a>`).join('')}</div><h2>الخدمات</h2><div id="list">${list(D.svcs)}</div>${footer()}</div>`;
